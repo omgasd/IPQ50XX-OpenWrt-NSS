@@ -123,7 +123,7 @@ jobs:
       fail-fast: false
       matrix:
         # One group = one ath11k/nss-drv memory profile, which is image-wide.
-        group: [std, 256m]
+        group: [256m]
     env:
       GH_TOKEN: ${{ github.token }}
       GROUP: ${{ matrix.group }}
@@ -459,7 +459,7 @@ jobs:
           set -euo pipefail
           cd site
           for d in "${TAG}"/packages-*; do mv "$d" "${TAG}/${d##*/packages-}"; done
-          for g in std 256m; do
+          for g in 256m; do
             [[ -f "${TAG}/${g}/packages.adb" ]] || { echo "::error::${TAG}/${g} has no package index"; exit 1; }
           done
           # keep the newest KEEP_PAGES build directories; the tag is a date, so name order is time order
