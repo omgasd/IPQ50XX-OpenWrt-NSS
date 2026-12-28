@@ -21,6 +21,9 @@ h3c,magic-nx54|\
 iodata,wn-dax3000gr)
 	ucidef_set_led_netdev "wan" "WAN" "green:wan" "wan" "tx rx link_10 link_100 link_1000"
 	;;
+cucc,vs010)
+	ucidef_set_led_netdev "wan" "WAN" "green:status" "wan" "link"
+	;;
 glinet,gl-x2000)
 	ucidef_set_led_netdev "wan" "WAN" "green:wan" "wan"
 	ucidef_set_led_netdev "wlan2g" "WLAN2G" "green:wlan-2ghz" "phy0-ap0" "link tx rx"
