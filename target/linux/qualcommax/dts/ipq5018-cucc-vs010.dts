@@ -39,9 +39,9 @@
 		serial0 = &blsp1_uart1;
 		label-mac-device = &gmac0;
 		led-boot = &led_power;
-		led-failsafe = &led_status;
-		led-running = &led_power;
-		led-upgrade = &led_status;
+		led-failsafe = &led_power;
+		led-running = &led_status;
+		led-upgrade = &led_power;
 	};
 
 	chosen {
@@ -73,11 +73,13 @@
 		pinctrl-names = "default";
 
 		led_power: led-power {
+			color = <LED_COLOR_ID_RED>;
 			function = LED_FUNCTION_POWER;
 			gpios = <&tlmm 31 GPIO_ACTIVE_HIGH>;
 		};
 
 		led_status: led-status {
+			color = <LED_COLOR_ID_GREEN>;
 			function = LED_FUNCTION_STATUS;
 			gpios = <&tlmm 33 GPIO_ACTIVE_HIGH>;
 		};
